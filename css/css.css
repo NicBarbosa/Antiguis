@@ -1,0 +1,77 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --navy-green: #1A3C34; /* Verde Navy escuro e elegante */
+    --navy-green-hover: #142e28;
+    --text-black: #000000;
+    --bg-white: #ffffff;
+    --off-white: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-white);
+    color: var(--text-black);
+    font-family: 'Open Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Tipografia Vintage */
+h1, h2, h3, h4, h5, .navbar-brand, .font-vintage {
+    font-family: 'Merriweather', serif;
+}
+
+/* Cores Personalizadas */
+.bg-navy {
+    background-color: var(--navy-green) !important;
+}
+
+.text-navy {
+    color: var(--navy-green) !important;
+}
+
+.btn-navy {
+    background-color: var(--navy-green);
+    color: white;
+    border: 1px solid var(--navy-green);
+    transition: all 0.3s;
+}
+
+.btn-navy:hover {
+    background-color: var(--navy-green-hover);
+    color: white;
+    border-color: var(--navy-green-hover);
+}
+
+.btn-outline-navy {
+    color: var(--navy-green);
+    border-color: var(--navy-green);
+}
+
+.btn-outline-navy:hover {
+    background-color: var(--navy-green);
+    color: white;
+}
+
+/* Footer fixo no final se o conteudo for pouco */
+footer {
+    margin-top: auto;
+}
+
+/* Card de Produto */
+.card-product {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card-product:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}

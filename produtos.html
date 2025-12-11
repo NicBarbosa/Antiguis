@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acervo - Relíquias de Minas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/css.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy py-3">
+        <div class="container">
+            <a class="navbar-brand fs-3 font-vintage" href="index.html">Relíquias de Minas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="produtos.html">Acervo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre Nós</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                    <input type="text" id="inputPesquisa" class="form-control form-control-lg border-start-0" placeholder="O que você procura? (Ex: Câmera, Rádio, Cantil...)">
+                    <button class="btn btn-navy" type="button" id="btnBuscar">Buscar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 bg-light p-3 sticky-top" style="top: 20px; z-index: 1;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="text-navy font-vintage m-0">Categorias</h4>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnLimparFiltros" style="font-size: 0.8rem;">Ver Tudo</button>
+                    </div>
+                    
+                    <div class="accordion" id="accordionCategorias">
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#catMilitaria">
+                                    Militaria
+                                </button>
+                            </h2>
+                            <div id="catMilitaria" class="accordion-collapse collapse" data-bs-parent="#accordionCategorias">
+                                <div class="accordion-body p-0">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="militaria">Ver tudo de Militaria</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="uniforme">Uniformes</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="medalha">Medalhas</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="equipamento">Equipamentos</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#catTec">
+                                    Tecnologia
+                                </button>
+                            </h2>
+                            <div id="catTec" class="accordion-collapse collapse" data-bs-parent="#accordionCategorias">
+                                <div class="accordion-body p-0">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="tecnologia">Ver tudo de Tecnologia</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="camera">Câmeras</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="radio">Rádios</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="maquina">Máquinas de Escrever</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#catUtil">
+                                    Utilidades
+                                </button>
+                            </h2>
+                            <div id="catUtil" class="accordion-collapse collapse" data-bs-parent="#accordionCategorias">
+                                <div class="accordion-body p-0">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="utilidades">Ver tudo de Utilidades</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="cozinha">Cozinha</a></li>
+                                        <li class="list-group-item"><a href="#" class="text-decoration-none text-dark filtro-link" data-filter="decoracao">Decoração</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="row" id="gradeProdutos">
+                    
+                    <div class="col-md-4 mb-4 produto-item" data-tags="tecnologia camera fotografia">
+                        <div class="card card-product h-100">
+                            <img src="img/camera-kodak-1920.jpg" class="card-img-top" alt="Câmera Kodak">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fs-6 font-vintage">Câmera Kodak 1920</h5>
+                                <p class="text-muted small mb-2">Tecnologia / Câmeras</p>
+                                <p class="text-navy fw-bold mt-auto">R$ 450,00</p>
+                                <a href="detalhe.html?prod=camera-kodak" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 mb-4 produto-item" data-tags="militaria equipamento feb">
+                        <div class="card card-product h-100">
+                            <img src="img/cantil.jpg" class="card-img-top" alt="Cantil Militar">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fs-6 font-vintage">Cantil Militar FEB</h5>
+                                <p class="text-muted small mb-2">Militaria / Equipamento</p>
+                                <p class="text-navy fw-bold mt-auto">R$ 180,00</p>
+                                <a href="detalhe.html?prod=cantil-militar" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 mb-4 produto-item" data-tags="utilidades cozinha ferro decoracao">
+                        <div class="card card-product h-100">
+                            <img src="img/ferro-brasa.jpg" class="card-img-top" alt="Ferro de Passar">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fs-6 font-vintage">Ferro de Passar a Brasa</h5>
+                                <p class="text-muted small mb-2">Utilidades / Cozinha</p>
+                                <p class="text-navy fw-bold mt-auto">R$ 90,00</p>
+                                <a href="detalhe.html?prod=ferro-brasa" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4 produto-item" data-tags="tecnologia radio valvulado som">
+                        <div class="card card-product h-100">
+                            <img src="img/radio-valvulado.jpg" class="card-img-top" alt="Rádio Antigo">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fs-6 font-vintage">Rádio Valvulado Philips</h5>
+                                <p class="text-muted small mb-2">Tecnologia / Rádios</p>
+                                <p class="text-navy fw-bold mt-auto">R$ 850,00</p>
+                                <a href="detalhe.html?prod=radio-philips" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4 produto-item" data-tags="militaria uniforme capacete">
+                        <div class="card card-product h-100">
+                            <img src="img/capacete-m1.jpg" class="card-img-top" alt="Capacete Militar">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fs-6 font-vintage">Capacete M1 Americano</h5>
+                                <p class="text-muted small mb-2">Militaria / Uniformes</p>
+                                <p class="text-navy fw-bold mt-auto">R$ 1.200,00</p>
+                                <a href="detalhe.html?prod=capacete-m1" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4 mb-4 produto-item" data-tags="utilidades gramofone vinil toca vinil">
+                     <div class="card card-product h-100">
+                     <img src="img/gramofone.jpg" class="card-img-top" alt="Gramofone">
+
+                    <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fs-6 font-vintage">Gramofone</h5>
+            
+                     <p class="text-muted small mb-2">Utilidades / Decoração</p>
+            
+                     <p class="text-navy fw-bold mt-auto">R$ 1300,00</p>
+            
+                          <a href="detalhe.html?prod=gramofone" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+                         </div>
+                     </div>
+                  </div>
+
+
+
+
+<div class="col-md-4 mb-4 produto-item" data-tags="militaria uniforme uniforme guerra vietnã estados unidos ">
+    <div class="card card-product h-100">
+        <img src="img/uniforme-vietna-usa.webp" class="card-img-top" alt="uniforme">
+        
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title fs-6 font-vintage">Uniforme guerra do vietnã estados unidos</h5>
+            
+            <p class="text-muted small mb-2">Militaria / Uniformes</p>
+            
+            <p class="text-navy fw-bold mt-auto">R$ 1900,00</p>
+            
+           <a href="detalhe.html?prod=uniforme-vietna" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div class="col-md-4 mb-4 produto-item" data-tags="tecnologia radios Toca fitas k7 sony">
+    <div class="card card-product h-100">
+        <img src="img/toca-k7.jpg" class="card-img-top" alt="Descrição da Imagem">
+        
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title fs-6 font-vintage">Toca fita k7</h5>
+            
+            <p class="text-muted small mb-2">Tecnologia / Radio</p>
+            
+            <p class="text-navy fw-bold mt-auto">R$ 120,00</p>
+            
+         <a href="detalhe.html?prod=walkman-sony" class="btn btn-sm btn-navy w-100">Ver Detalhes</a>
+        </div>
+    </div>
+</div>
+
+                </div>
+
+                <div id="msgNenhumResultado" class="alert alert-light text-center d-none mt-3 border bg-light" role="alert">
+                    <h4 class="alert-heading text-navy font-vintage"><i class="bi bi-emoji-frown"></i> Ops!</h4>
+                    <p class="mb-0">Não encontramos nenhuma antiguidade com esse nome ou categoria.</p>
+                </div>
+                
+                <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center mt-4">
+        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+        
+        <li class="page-item active" aria-current="page">
+            <span class="page-link bg-navy border-navy">1</span>
+        </li>
+        
+        <li class="page-item">
+            <a class="page-link text-navy" href="construcao.html">2</a>
+        </li>
+        
+        <li class="page-item">
+            <a class="page-link text-navy" href="construcao.html">Próximo</a>
+        </li>
+    </ul>
+</nav>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-navy text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2023 Relíquias de Minas.</p>
+            <small>Resgatando a história.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Elementos do DOM
+            const inputPesquisa = document.getElementById('inputPesquisa');
+            const produtos = document.querySelectorAll('.produto-item');
+            const msgSemResultado = document.getElementById('msgNenhumResultado');
+            const botoesFiltro = document.querySelectorAll('.filtro-link');
+            const btnLimpar = document.getElementById('btnLimparFiltros');
+
+            // --- Função Principal de Filtragem ---
+            function filtrarProdutos(termo) {
+                let termoFormatado = termo.toLowerCase().trim();
+                let encontrouAlgum = false;
+
+                produtos.forEach(produto => {
+                    // Pega o Título e as Tags ocultas
+                    const titulo = produto.querySelector('.card-title').textContent.toLowerCase();
+                    const tags = produto.getAttribute('data-tags') ? produto.getAttribute('data-tags').toLowerCase() : '';
+                    
+                    // Verifica se o termo está no título OU nas tags
+                    if (titulo.includes(termoFormatado) || tags.includes(termoFormatado)) {
+                        produto.style.display = ''; // Mostra
+                        encontrouAlgum = true;
+                    } else {
+                        produto.style.display = 'none'; // Esconde
+                    }
+                });
+
+                // Mostra/Esconde mensagem de erro
+                if (!encontrouAlgum) {
+                    msgSemResultado.classList.remove('d-none');
+                } else {
+                    msgSemResultado.classList.add('d-none');
+                }
+            }
+
+            // 1. Evento da Barra de Pesquisa (enquanto digita)
+            inputPesquisa.addEventListener('input', function() {
+                filtrarProdutos(inputPesquisa.value);
+            });
+
+            // 2. Evento dos Botões da Barra Lateral (clique)
+            botoesFiltro.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // Evita recarregar a página
+                    
+                    // Pega o valor do filtro clicado
+                    const valorFiltro = this.getAttribute('data-filter');
+                    
+                    // (Opcional) Escreve na barra de pesquisa para feedback visual
+                    inputPesquisa.value = valorFiltro;
+
+                    // Executa o filtro
+                    filtrarProdutos(valorFiltro);
+                });
+            });
+
+            // 3. Botão "Ver Tudo"
+            btnLimpar.addEventListener('click', function() {
+                inputPesquisa.value = '';
+                filtrarProdutos('');
+            });
+
+        });
+    </script>
+</body>
+</html>

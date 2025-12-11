@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Produto - Relíquias de Minas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/css.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy py-3">
+        <div class="container">
+            <a class="navbar-brand fs-3 font-vintage" href="index.html">Relíquias de Minas</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="produtos.html">Acervo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre Nós</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="produtos.html" class="text-navy">Acervo</a></li>
+                <li class="breadcrumb-item active" aria-current="page" id="breadNome">Carregando...</li>
+            </ol>
+        </nav>
+
+        <div class="row mt-4" id="conteudoProduto">
+            <div class="col-md-6 mb-4">
+                <img id="imgProduto" src="" class="img-fluid rounded shadow-sm w-100" alt="Produto Detalhe" style="max-height: 500px; object-fit: cover;">
+            </div>
+
+            <div class="col-md-6">
+                <h1 class="display-6 text-navy mb-3 font-vintage" id="tituloProduto">Nome do Produto</h1>
+                <h3 class="text-muted mb-4" id="precoProduto">R$ 0,00</h3>
+                
+                <p class="lead fs-6" id="descProduto">Descrição detalhada aqui.</p>
+                
+                <hr>
+                
+                <h5 class="text-navy font-vintage">Ficha Técnica:</h5>
+                <ul id="listaDetalhes">
+                    </ul>
+
+                <div class="d-grid gap-2 mt-5">
+                    <button class="btn btn-navy btn-lg" type="button"><i class="bi bi-whatsapp"></i> Tenho Interesse</button>
+                    <a href="produtos.html" class="btn btn-outline-secondary">Voltar para a loja</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="msgErro" class="alert alert-danger text-center d-none">
+            <h4>Produto não encontrado.</h4>
+            <a href="produtos.html" class="btn btn-navy mt-3">Voltar ao Acervo</a>
+        </div>
+    </div>
+
+    <footer class="bg-navy text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2023 Relíquias de Minas.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ==========================================
+        // 1. SEU "BANCO DE DADOS" DE PRODUTOS AQUI
+        // ==========================================
+        const bancoDeDados = {
+            "camera-kodak": {
+                titulo: "Câmera Kodak 1920",
+                preco: "R$ 450,00",
+                img: "img/camera-kodak-1920.jpg",
+                descricao: "Uma peça magnífica da história da fotografia. Esta Kodak modelo Autographic está em excelente estado de conservação, mantendo o fole original intacto.",
+                detalhes: ["Ano: 1920", "Material: Metal e Couro", "Origem: EUA", "Condição: Vintage"]
+            },
+            "cantil-militar": {
+                titulo: "Cantil Militar FEB",
+                preco: "R$ 180,00",
+                img: "img/cantil.jpg",
+                descricao: "Cantil original utilizado pela Força Expedicionária Brasileira durante a campanha na Itália. Peça rara com marcas do tempo que contam história.",
+                detalhes: ["Conflito: II Guerra Mundial", "Material: Alumínio", "Origem: Brasil", "Estado: Usado em combate"]
+            },
+            "radio-philips": {
+                titulo: "Rádio Valvulado Philips",
+                preco: "R$ 850,00",
+                img: "img/radio-valvulado.jpg",
+                descricao: "Clássico rádio valvulado da década de 50. Madeira envernizada e botões originais. Funciona como item decorativo de altíssimo nível.",
+                detalhes: ["Ano: 1952", "Voltagem: 110v", "Caixa: Madeira de Lei", "Tipo: Valvulado"]
+            },
+            "capacete-m1": {
+                titulo: "Capacete M1 Americano",
+                preco: "R$ 1.200,00",
+                img: "img/capacete-m1.jpg",
+                descricao: "O icônico capacete M1, símbolo das forças aliadas. Este exemplar possui o liner original e a pintura texturizada característica da época.",
+                detalhes: ["Modelo: M1", "Período: Guerra da Coreia/Vietnã", "Cor: Olive Drab", "Completo: Sim"]
+            },
+            "ferro-brasa": {
+                titulo: "Ferro de Passar a Brasa",
+                preco: "R$ 90,00",
+                img: "img/ferro-brasa.jpg",
+                descricao: "Antigo ferro de passar roupas aquecido a brasa. Item rústico ideal para decoração de casas de campo ou áreas gourmet.",
+                detalhes: ["Material: Ferro Fundido", "Peso: 2.5kg", "Origem: Minas Gerais", "Século: XX"]
+            },
+            "gramofone": {
+                titulo: "Gramofone Clássico",
+                preco: "R$ 1.300,00",
+                img: "img/gramofone.jpg",
+                descricao: "Lindo gramofone com corneta em latão trabalhado. Mecanismo a manivela funcional, reproduzindo discos de 78 rotações com aquele som nostálgico.",
+                detalhes: ["Mecanismo: Corda (Manivela)", "Base: Madeira Nobre", "Acompanha: 1 Disco e Agulhas", "Estado: Restaurado"]
+            },
+            "uniforme-vietna": {
+                titulo: "Uniforme Guerra do Vietnã",
+                preco: "R$ 1.900,00",
+                img: "img/uniforme-vietna-usa.webp",
+                descricao: "Conjunto completo de dólmã e calça Jungle Fatigue, utilizado pelo Exército Americano. Peça de colecionador com etiquetas originais preservadas.",
+                detalhes: ["Tamanho: Medium-Regular", "Tecido: Ripstop", "Camuflagem: Verde Oliva", "Ano: 1968"]
+            },
+            "walkman-sony": {
+                titulo: "Toca Fita K7 Sony",
+                preco: "R$ 120,00",
+                img: "img/toca-k7.jpg",
+                descricao: "O ícone dos anos 80 e 90. Walkman Sony Sports amarelo, resistente a respingos. Acompanha fone de ouvido original da época.",
+                detalhes: ["Modelo: Sports", "Mídia: Fita Cassete", "Alimentação: 2 Pilhas AA", "Estado: Funcionando"]
+            }
+        };
+
+        // ==========================================
+        // 2. LÓGICA PARA PREENCHER A PÁGINA
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", function() {
+            // Pega o parâmetro "?prod=..." da URL
+            const params = new URLSearchParams(window.location.search);
+            const produtoID = params.get('prod');
+
+            // Verifica se o produto existe no nosso "banco"
+            if (produtoID && bancoDeDados[produtoID]) {
+                const dados = bancoDeDados[produtoID];
+
+                // Preenche os elementos HTML
+                document.getElementById('breadNome').textContent = dados.titulo;
+                document.getElementById('tituloProduto').textContent = dados.titulo;
+                document.getElementById('precoProduto').textContent = dados.preco;
+                document.getElementById('descProduto').textContent = dados.descricao;
+                document.getElementById('imgProduto').src = dados.img;
+                document.getElementById('imgProduto').alt = dados.titulo;
+
+                // Preenche a lista técnica
+                const listaUl = document.getElementById('listaDetalhes');
+                dados.detalhes.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${item.split(':')[0]}:</strong> ${item.split(':')[1] || ''}`;
+                    listaUl.appendChild(li);
+                });
+
+            } else {
+                // Se não achar o produto, esconde o conteúdo e mostra erro
+                document.getElementById('conteudoProduto').classList.add('d-none');
+                document.getElementById('msgErro').classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>
